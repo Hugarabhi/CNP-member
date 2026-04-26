@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeNProfit • Workforce Hub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <!-- Animated background element -->
+    <div class="bg-animation"></div>
+
+    <!-- ===================== LOGIN ===================== -->
+    <div id="login-container" class="full-center">
+        <div class="glass-card login-card animate-fade-in">
+            <div class="logo-area">
+                <img src="https://www.codenprofit.com/logo.png" alt="CodeNProfit Logo" class="logo-img pulse-once">
+                <h2>CodeN<span class="teal-text">Profit</span></h2>
+                <p class="subtitle">Intelligent Workforce Hub</p>
+            </div>
+            <form id="login-form">
+                <div class="input-group">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="login-email" placeholder="Email" required autocomplete="email">
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="login-password" placeholder="Password" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn-teal btn-full btn-hover-scale">
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i> Enter Command Center
+                </button>
+            </form>
+            <div id="login-error" class="error-msg"></div>
+        </div>
+    </div>
+
+    <!-- ===================== DASHBOARD ===================== -->
+    <div id="app-container" class="app-layout">
+        <nav id="sidebar" class="glass-sidebar">
+            <div class="sidebar-brand">
+                <img src="https://www.codenprofit.com/logo.png" alt="Logo" class="brand-logo">
+                <span class="brand-text">CodeN<span class="teal-text">Profit</span></span>
+            </div>
+            <ul id="admin-nav" class="nav-list">
+                <li data-panel="manage-employees" class="active"><i class="fa-solid fa-user-plus"></i> Manage Team</li>
+                <li data-panel="visual-board"><i class="fa-solid fa-sitemap"></i> Org Chart</li>
+                <li data-panel="assign-tasks"><i class="fa-solid fa-list-check"></i> Assign Tasks</li>
+                <li data-panel="leave-approvals"><i class="fa-solid fa-calendar-check"></i> Leave Requests</li>
+                <li data-panel="inbox"><i class="fa-solid fa-inbox"></i> Feedback Inbox</li>
+            </ul>
+            <ul id="employee-nav" class="nav-list">
+                <li data-panel="attendance" class="active"><i class="fa-solid fa-clock"></i> Punch Card</li>
+                <li data-panel="my-tasks"><i class="fa-solid fa-bars-progress"></i> My Tasks</li>
+                <li data-panel="leave-form"><i class="fa-solid fa-umbrella-beach"></i> Request Leave</li>
+                <li data-panel="performance"><i class="fa-solid fa-chart-pie"></i> Performance</li>
+                <li data-panel="feedback"><i class="fa-solid fa-comment-dots"></i> Feedback/Support</li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <span id="user-display-name" class="user-name"></span>
+                    <span class="user-role"></span>
+                </div>
+                <button id="logout-btn" class="btn-outline-danger btn-hover-scale">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </button>
+            </div>
+        </nav>
+        <main id="main-content" class="glass-main animate-slide-right"></main>
+    </div>
+
+    <!-- Welcome toast placeholder -->
+    <div id="welcome-toast" class="toast">Welcome back, <span id="toast-name"></span>!</div>
+
+    <script src="firebase-config.js"></script>
+    <script src="auth.js"></script>
+    <script src="admin.js"></script>
+    <script src="employee.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initApp();
+        });
+    </script>
+</body>
+</html>
